@@ -1,0 +1,20 @@
+# PennyScope workspace guide
+
+Explore personal finance workflows using sample records only. This browser-local educational workspace does not connect to banks, offer financial advice or perform real payments.
+
+On your first visit, the site opens the optional accessible walkthrough. Choose Start tour, use Next/Back, or select Explore to navigate to that workflow; Skip tour, Close, and Escape dismiss it. After dismissal this browser remembers your preference where storage is available. Reopen at any time with **Help / Tour**; no sample records are modified by the guide.
+
+## Dashboard visuals
+
+Overview charts show sample expense categories, monthly income versus expenses on a shared scale, and manually entered goal snapshot progress. The figures come from the selected month or current saved records. The decorative vector illustration is not a data chart. Join project Discussions to share suggestions about the dashboard.
+
+## Explore in this order
+
+1. **Start with the monthly overview.** Choose a month to review sample income, expenses, net cash flow, category spending and bill status.
+2. **Explore sample accounts and ledger.** Create a sample account using a nickname beginning with Demo, then enter sample income or expense records. Account balances are calculated from opening amounts and stored entries.
+3. **Compare cash flow and track budgets.** Review rolling monthly cash flow, then use Budgets & spend to set one sample limit per category and month. Observe over-limit indicators as expense records change.
+4. **Manage recurring bills.** Set an active or paused sample bill and due day. Record one sample bill expense in the selected month; this logs a local entry and never performs a real payment.
+5. **Review goals and debt snapshots.** Track manually entered target/saved values and sample debt outstanding snapshots. They are independent of ledger balances and do not model interest or recommend actions.
+6. **Download reports and review history.** Filter ledger rows, export CSV, then review local activity and export a workspace JSON for inspection. Reset recreates sample records; import is not implemented.
+
+The sample workspace and history are local to this browser. Export files are created locally. Reset clears sample operations, not the walkthrough preference; Help / Tour always reopens it.
