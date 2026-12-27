@@ -1,35 +1,63 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="PennyScope sample educational financial management workspace."><title>PennyScope — Demo money workspace</title><link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="PennyScope financial management workspace with sample records."><title>PennyScope — Money workspace</title><link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"></head>
 <body>
+<section id="access-home" data-product="pennyscope" data-topics="[&quot;Monthly budget review&quot;, &quot;Cash flow check-in&quot;, &quot;Savings goal planning&quot;]" aria-labelledby="access-title">
+  <div class="access-brand"><img src="mark.svg" alt=""><div>PennyScope<small>Financial Management</small></div></div>
+  <div class="access-grid">
+    <div class="access-intro"><p class="eyebrow">YOUR WORKSPACE</p><h1 id="access-title">See the whole money picture.</h1><p>Track income, expenses, budgets, bills and goals through clear, connected workflows.</p><img src="overview-art.svg" alt=""><div class="access-features"><span>Cash flow</span><span>Budget planning</span><span>Goal tracking</span></div></div>
+    <section class="access-card" aria-labelledby="access-heading"><p class="eyebrow">WORKSPACE ACCESS</p><h2 id="access-heading">Welcome to PennyScope</h2><p>Sign in to explore your dashboard and workflows.</p>
+      <form id="access-form"><label for="access-email">Account email<input id="access-email" type="email" inputmode="email" autocapitalize="none" autocomplete="username" required placeholder="admin@pennyscope.com"></label><label for="access-password">Password<input id="access-password" type="password" autocomplete="off" required></label><p id="access-error" role="alert"></p><button type="submit">Open workspace →</button></form>
+      <div class="public-account"><p><strong>Public sample access</strong> · use the account below. This is an access screen, not secure authentication. Records stay in your browser; never enter real financial or personal information.</p><code>admin@pennyscope.com</code><code>Admin#3696</code></div>
+    </section>
+  </div>
+  <div class="access-links"><a href="https://github.com/Vikram-Pagadala/financial-management-system">Open source ↗</a><a href="https://github.com/Vikram-Pagadala/financial-management-system/discussions">Share feature ideas ↗</a></div>
+</section>
+<noscript><p style="padding:1rem">Enable JavaScript to open the workspace. No information is submitted to a server.</p></noscript>
+<div id="workspace-shell" hidden>
+
 <a href="#main" class="skip">Skip to main content</a>
 <div class="layout">
  <aside class="sidebar">
-  <a class="brand" href="#overview"><img src="./mark.svg" width="42" height="42" alt=""><span><b>PennyScope</b><small>SAMPLE FINANCE WORKSPACE</small></span></a>
-  <div class="profile"><span aria-hidden="true">PS</span><div><b>Sample workspace</b><small>Educational · local only</small></div></div>
-  <nav aria-label="Financial workflows">
+  <a class="brand" href="#overview"><img src="./mark.svg" width="42" height="42" alt=""><span><b>PennyScope</b><small>FINANCE WORKSPACE</small></span></a>
+  <button id="workspace-menu" type="button" aria-expanded="false" aria-controls="workspace-nav">☰ Workflows</button>
+  <div class="profile"><span aria-hidden="true">PS</span><div><b>Workspace access</b><small>Browser-local records</small></div></div>
+  <nav id="workspace-nav" data-menu-open="false" aria-label="Financial workflows">
    <span class="nav-label">WORKSPACE</span>
    <a href="#overview" data-view="overview"><span aria-hidden="true">◈</span>Overview</a>
-   <a href="#accounts" data-view="accounts"><span aria-hidden="true">▤</span>Demo accounts</a>
+   <a href="#accounts" data-view="accounts"><span aria-hidden="true">▤</span>Account register</a>
    <a href="#ledger" data-view="ledger"><span aria-hidden="true">≡</span>Income &amp; expenses</a>
    <a href="#cashflow" data-view="cashflow"><span aria-hidden="true">⇅</span>Monthly cash flow</a>
    <a href="#budgets" data-view="budgets"><span aria-hidden="true">▥</span>Budgets &amp; spend</a>
    <a href="#bills" data-view="bills"><span aria-hidden="true">▣</span>Recurring bills</a>
    <a href="#goals" data-view="goals"><span aria-hidden="true">◎</span>Sample goals</a>
    <a href="#debt" data-view="debt"><span aria-hidden="true">◇</span>Debt snapshots</a>
-   <span class="nav-label second">INSIGHTS &amp; TOOLS</span>
+   <a id="planner-link" href="#review-planner"><span aria-hidden="true">◷</span>Review appointments &amp; map</a><span class="nav-label second">INSIGHTS &amp; TOOLS</span>
    <a href="#reports" data-view="reports"><span aria-hidden="true">▧</span>Reports &amp; export</a>
    <a href="#activity" data-view="activity"><span aria-hidden="true">↻</span>Activity &amp; data</a>
   </nav>
-  <div class="sidefooter"><div class="privacy"><span></span> DEMO · NO BANK LINK</div><p>All suggested records are synthetic. No actual payments or account access.</p><a href="https://github.com/Vikram-Pagadala/financial-management-system">Source on GitHub ↗</a></div>
+  <div class="sidefooter"><div class="privacy"><span></span> LOCAL · NO BANK LINK</div><p>All suggested records are synthetic. No actual payments or account access.</p><a href="https://github.com/Vikram-Pagadala/financial-management-system">Source on GitHub ↗</a></div>
  </aside>
  <main id="main" tabindex="-1">
-  <header class="topbar"><div>Personal finance demo <span>/</span> <strong id="crumb">Overview</strong></div><button type="button" id="workspace-guide-open">Help / Tour</button><span id="today"></span><div class="avatar" aria-label="Demo user">PS</div></header>
-  <div class="main-content"><div class="notice" role="note"><strong>✳ Educational simulation</strong><span>Use sample nicknames and sample amounts only. No real banking, financial advice, payments or credentials.</span></div><div id="content"></div></div>
-  <footer>PennyScope · MIT-licensed static demo · All workspace changes remain in your browser.</footer>
- </main>
+  <header class="topbar"><div>Personal finance <span>/</span> <strong id="crumb">Overview</strong></div><button type="button" id="workspace-guide-open">Help / Tour</button><span id="today"></span><button id="access-signout" type="button">Sign out</button></header>
+  <div class="main-content"><div class="notice" role="note"><strong>✳ Sample records</strong><span>Use sample nicknames and sample amounts only. No real banking, financial advice, payments or credentials.</span></div><div id="content"></div>
+<section id="review-planner" aria-labelledby="review-heading">
+ <p class="eyebrow">PLANNING &amp; SCHEDULE</p><h2 id="review-heading">Review appointments</h2><p>Plan an online review or a visit to an illustrative review desk. Saved locally; no real appointment, message, lending, banking or payment takes place.</p>
+ <div id="review-counts" aria-label="Appointment summary"></div>
+ <div class="review-grid">
+   <form id="review-form"><h3>Schedule a review</h3><label for="review-topic">Review topic<select id="review-topic" required></select></label><label for="review-channel">Meeting location<select id="review-channel" required></select></label><label for="review-date">Date<input id="review-date" type="date" required></label><label for="review-time">Time<select id="review-time" required></select></label><button type="submit" class="ws-button">Schedule review</button><p id="review-status" role="status" aria-live="polite"></p></form>
+   <div><h3>Review schedule</h3><div id="review-list"></div><button type="button" id="review-reset">Restore sample schedule</button></div>
+ </div>
+ <section class="review-map" aria-labelledby="review-map-heading"><h3 id="review-map-heading">Meeting locations</h3><div class="map-grid">
+   <svg viewBox="0 0 480 240" role="img" aria-label="Illustrative service layout: review desk A and review desk B are on opposite sides of a shared plaza, with an online review option." xmlns="http://www.w3.org/2000/svg"><rect width="480" height="240" fill="#e8eee8"/><path d="M0 112H480M222 0V240" stroke="#fff" stroke-width="30"/><path d="M0 112H480M222 0V240" stroke="#b9c4b8" stroke-width="1.5" stroke-dasharray="7 7"/><rect x="21" y="21" width="160" height="65" rx="12" fill="#d6e3e0" stroke="#9fbbb4"/><rect x="264" y="151" width="190" height="65" rx="12" fill="#dadfec" stroke="#a3b0cd"/><g font-family="system-ui" font-size="14" font-weight="700" fill="#263b4d"><text x="38" y="51">Review desk A</text><text x="284" y="181">Review desk B</text><text x="273" y="49" font-size="13">Online review</text><text x="34" y="190" font-size="12">Shared plaza</text></g><g fill="#375b72" stroke="#fff" stroke-width="3"><circle cx="157" cy="67" r="10"/><circle cx="427" cy="197" r="10"/><circle cx="385" cy="68" r="10"/></g><path d="M167 67C200 67 222 94 222 112S270 197 417 197" stroke="#56768d" stroke-width="3" fill="none" stroke-dasharray="6 5"/></svg>
+   <div><p><strong>Illustrative location map</strong> · no real branch or service address.</p><ul><li><strong>Online review:</strong> browser-local appointment record; no video call.</li><li><strong>Review desk A:</strong> example meeting area.</li><li><strong>Review desk B:</strong> alternate example meeting area.</li></ul></div>
+ </div></section>
+</section>
 </div>
-<dialog id="dialog" aria-labelledby="dialog-title"><form id="form" novalidate><header><div><small>PENNYSCOPE / DEMO</small><h2 id="dialog-title">Edit sample</h2></div><button id="close" type="button" class="close" aria-label="Close window">×</button></header><div id="fields"></div><p class="error" id="error" role="alert"></p><div class="modal-actions"><button type="button" id="cancel" class="secondary">Cancel</button><button type="submit" id="save" class="primary">Save sample</button></div></form></dialog>
+  <footer>PennyScope · MIT-licensed workspace · All workspace changes remain in your browser.</footer>
+ </main>
+</div></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><form id="form" novalidate><header><div><small>PENNYSCOPE / WORKSPACE</small><h2 id="dialog-title">Edit sample</h2></div><button id="close" type="button" class="close" aria-label="Close window">×</button></header><div id="fields"></div><p class="error" id="error" role="alert"></p><div class="modal-actions"><button type="button" id="cancel" class="secondary">Cancel</button><button type="submit" id="save" class="primary">Save sample</button></div></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="./app.js"></script>
 <dialog id="workspace-guide" aria-labelledby="workspace-guide-title" aria-describedby="workspace-guide-description">
@@ -37,6 +65,6 @@
   <div class="workspace-guide-copy" aria-live="polite"><h2 id="workspace-guide-title">Workspace walkthrough</h2><p id="workspace-guide-description"></p></div>
   <div class="workspace-guide-actions"><button type="button" id="workspace-guide-skip">Skip tour</button><button type="button" id="workspace-guide-back">Back</button><button type="button" id="workspace-guide-explore" hidden>Explore this step</button><button type="button" id="workspace-guide-next">Start tour</button></div>
 </dialog>
-<script defer src="guide.js"></script>
+<script defer src="guide.js"></script><script type="module" src="./workspace.mjs"></script>
 </body>
 </html>

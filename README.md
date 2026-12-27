@@ -66,3 +66,9 @@ Open http://localhost:8000. For Node.js 20+:
 Feature ideas, feedback and questions are welcome in GitHub Discussions. Use Issues for reproducible bugs and use synthetic data only. Please read [CONTRIBUTING.md](CONTRIBUTING.md). Suggested learning extensions include accessible visual comparisons, improved month navigation, keyboard/browser regressions and more precise report filters; these are not claimed as open issues.
 
 MIT licensed. See [LICENSE](LICENSE).
+
+## Public workspace access and review planner
+
+Open the project homepage and use the public sample account **admin@pennyscope.com** / **Admin#3696**. This sign-in screen is a browser-only interface, not authorization or private storage. Do not enter real credentials, financial records, or personal information. Use Sign out to return to the homepage.
+
+On the dashboard, open **Review appointments & map** to plan a local review. Choose a topic, date, a half-hour time and online review or an illustrative desk; the workspace rejects a duplicate scheduled slot. Complete or cancel a review, inspect counts and restore example reviews. No real appointment or invitation is created. The map is schematic, not an operating branch or location service.

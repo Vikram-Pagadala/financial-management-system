@@ -18,3 +18,9 @@ Overview charts show sample expense categories, monthly income versus expenses o
 6. **Download reports and review history.** Filter ledger rows, export CSV, then review local activity and export a workspace JSON for inspection. Reset recreates sample records; import is not implemented.
 
 The sample workspace and history are local to this browser. Export files are created locally. Reset clears sample operations, not the walkthrough preference; Help / Tour always reopens it.
+
+## Public workspace access and review planner
+
+Open the project homepage and use the public sample account **admin@pennyscope.com** / **Admin#3696**. This sign-in screen is a browser-only interface, not authorization or private storage. Do not enter real credentials, financial records, or personal information. Use Sign out to return to the homepage.
+
+On the dashboard, open **Review appointments & map** to plan a local review. Choose a topic, date, a half-hour time and online review or an illustrative desk; the workspace rejects a duplicate scheduled slot. Complete or cancel a review, inspect counts and restore example reviews. No real appointment or invitation is created. The map is schematic, not an operating branch or location service.
