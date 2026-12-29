@@ -1,1 +1,13 @@
-{"name":"pennyscope-financial-management-system","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test tests.test.js guide.test.cjs wa-drafts.test.mjs","check":"node --check model.js && node --check app.js && node --check guide.js"},"engines":{"node":">=20"}}
+{
+  "name": "pennyscope-financial-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests.test.js guide.test.cjs wa-drafts.test.mjs workforce.test.mjs",
+    "check": "node --check model.js && node --check app.js && node --check guide.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
