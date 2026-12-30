@@ -71,9 +71,10 @@ test('app entry renders all ten workflows',async()=>{
 
 test('public workspace entry and sample slot rules',async()=>{
  const M=await import('./workspace.mjs');
- assert.equal(M.credentialsMatch(' Admin@pennyscope.com ','Admin#3696','pennyscope'),true);
+ assert.equal(M.credentialsMatch(' Admin@pennyscope.com ','Admin#9999','pennyscope'),true);
+ assert.equal(M.credentialsMatch('admin@pennyscope.com','Admin#3696','pennyscope'),false);
  assert.equal(M.credentialsMatch('admin@pennyscope.com','wrong','pennyscope'),false);
- assert.equal(M.credentialsMatch('person@example.com','Admin#3696','pennyscope'),false);
+ assert.equal(M.credentialsMatch('person@example.com','Admin#9999','pennyscope'),false);
  const topics=['First review','Second review','Third review'],now=new Date(2027,2,1,10),today=M.dayOffset(0,now);
  const rows=M.seedReviews(topics,now);
  assert.equal(today,'2027-03-01');assert.equal(rows.length,3);
@@ -108,7 +109,7 @@ test('workspace form, sign-out, planner transitions, persistence and reset via D
  assert.equal(el('workspace-shell').hidden,true);assert.equal(el('access-home').hidden,false);
  el('access-email').value='admin@pennyscope.com';el('access-password').value='Invalid';el('access-form').fire('submit');
  assert.equal(el('workspace-shell').hidden,true);assert.match(el('access-error').textContent,/public workspace account/);
- el('access-password').value='Admin#3696';el('access-form').fire('submit');
+ el('access-password').value='Admin#9999';el('access-form').fire('submit');
  assert.equal(el('workspace-shell').hidden,false);assert.equal(el('access-home').hidden,true);assert.equal(el('access-password').value,'');assert.equal(eventCount,1);
  assert.equal(win.sessionStorage.getItem('pennyscope-public-access-v1'),'1');
  assert.ok(el('review-list').children.length>=3);
@@ -124,5 +125,5 @@ test('workspace form, sign-out, planner transitions, persistence and reset via D
  el('review-reset').fire('click');assert.equal(el('review-list').children.length,3);
  el('access-signout').fire('click');
  assert.equal(el('workspace-shell').hidden,true);assert.equal(el('access-home').hidden,false);assert.equal(win.sessionStorage.getItem('pennyscope-public-access-v1'),null);
- const stored=win.localStorage.getItem('pennyscope-reviews-v1');assert.ok(stored);assert.doesNotMatch(stored,/Admin#3696|admin@/i);
+ const stored=win.localStorage.getItem('pennyscope-reviews-v1');assert.ok(stored);assert.doesNotMatch(stored,/Admin#9999|admin@/i);
 });
