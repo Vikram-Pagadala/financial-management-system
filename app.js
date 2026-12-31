@@ -86,7 +86,7 @@ function activity(){
 }
 const renderers={overview,accounts:listAccounts,ledger:listLedger,cashflow,budgets:listBudgets,bills:listBills,goals:listGoals,debt:listDebt,reports,activity};
 function render(){$('content').innerHTML=renderers[view]();$('crumb').textContent=views[view];document.title=views[view]+' · PennyScope';document.querySelectorAll('[data-view]').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
-function navigate(){const next=location.hash.slice(1);view=Object.hasOwn(views,next)?next:'overview';search='';filter='';render()}
+function navigate(){const next=location.hash.slice(1),isWorkflow=Object.hasOwn(views,next);view=isWorkflow?next:'overview';search='';filter='';render();if(isWorkflow)window.scrollTo?.(0,0)}
 function notice(msg){$('toast').textContent=msg;if(window.setTimeout)window.setTimeout(()=>{if($('toast').textContent===msg)$('toast').textContent=''},4500)}
 function update(next,msg){state=next;const ok=M.persist(state,storage);render();notice(msg+(ok?'':' (browser storage unavailable: in-memory only)'));globalThis.PortfolioMotion?.feedback($('toast'),ok?'success':'info');}
 const field=(name,label,value='',attrs='',note='')=>'<label class="field"><span>'+E(label)+'</span><input name="'+E(name)+'" value="'+E(value)+'" '+attrs+'>'+(note?'<small>'+E(note)+'</small>':'')+'</label>';
