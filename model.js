@@ -119,6 +119,11 @@ export function saveDebt(state,fields,recordId){
  return event(s,'Debt snapshot',recordId,state.debts.some(x=>x.id===recordId)?'Updated':'Created');
 }
 export function reportRows(state,month){validateMonth(month);return state.ledger.filter(t=>monthOf(t.date)===month).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(t=>({date:t.date,id:t.id,account:get(state.accounts,t.accountId,'Account').name,kind:t.kind,category:t.category,label:t.label,cents:t.cents,signedCents:t.kind==='Income'?t.cents:-t.cents}))}
+export function rangeReportRows(state,month,from='',to=''){
+ if(from)validateDate(from);if(to)validateDate(to);if(from&&to&&from>to)fail('From date must not be after To date.');
+ const rows=from||to?[...new Set(state.ledger.map(t=>monthOf(t.date)))].flatMap(m=>reportRows(state,m)):reportRows(state,month);
+ return rows.filter(t=>(!from||t.date>=from)&&(!to||t.date<=to)).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+}
 export function csvReport(rows){
  const keys=['date','id','account','kind','category','label','cents','signedCents'];
  const cell=v=>{if(typeof v==='number')return String(v);let s=String(v??'');if(/^\s*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
