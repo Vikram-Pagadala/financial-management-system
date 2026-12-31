@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="113" viewBox="0 0 500 113" role="img" aria-label="PennyScope, Financial Management System">
  <rect x="6" y="8" width="96" height="96" rx="24" fill="#183d43"/>
  <circle cx="49" cy="50" r="23" fill="#f7d47d"/><circle cx="49" cy="50" r="16.5" fill="none" stroke="#183d43" stroke-width="2.5"/>
- <path d="M49 38v24m7-17c-2-6-14-6-14 1 0 6 14 2 14 9 0 7-12 7-15 1" fill="none" stroke="#183d43" stroke-width="3" stroke-linecap="round"/>
+ <path d="M41 39h16m-16 6h16m-15-6c12 0 13 12 0 12l14 12" fill="none" stroke="#183d43" stroke-width="3" stroke-linecap="round"/>
  <path d="m66 68 18 18" stroke="#e9f4db" stroke-width="8" stroke-linecap="round"/>
  <text x="119" y="57" font-family="system-ui,sans-serif" font-size="41" font-weight="750" fill="#183d43">PennyScope</text>
  <text x="121" y="85" font-family="system-ui,sans-serif" font-size="17" letter-spacing="1" fill="#536f71">FINANCIAL MANAGEMENT SYSTEM</text>
