@@ -5,7 +5,7 @@ const base='2026-12-26',month='2026-12',sample=()=>M.seed(base);
 test('exact cent parsing and malformed amounts',()=>{
  assert.equal(M.parseCents('0.01'),1);assert.equal(M.parseCents('12.3'),1230);assert.equal(M.parseCents('0.29'),29);
  for(const value of ['-0.01','1e2','a','12.333','','1.'])assert.throws(()=>M.parseCents(value),/amount|whole number/i);
- assert.equal(M.money(12345),'$123.45');
+ assert.equal(M.money(12345),'₹123.45');
 });
 test('sample accounts, balance derivation and protected deletes',()=>{
  let s=sample();assert.equal(M.accountBalance(s,'ACC-003'),4700);
@@ -54,7 +54,7 @@ test('goals and debt snapshots remain independent of ledger',()=>{
 test('report rows reconcile monthly net and CSV escapes formula-prefix text',()=>{
  let rows=M.reportRows(sample(),month);assert.equal(rows.reduce((sum,r)=>sum+r.signedCents,0),M.cashflow(sample(),month).net);
  rows[0].label='=1, "sample"';const csv=M.csvReport(rows);assert.ok(csv.includes("\"'=1, \"\"sample\"\"\""));
- assert.match(csv,/date,id,account,kind,category,label,cents,signedCents/);assert.ok(csv.includes(',285000,285000'));assert.ok(csv.endsWith('\r\n'));
+ assert.match(csv,/date,id,account,kind,category,label,cents,signedCents/);assert.ok(csv.includes(',285000,285000'));assert.match(csv,/currency,amount_paise,signed_paise/);assert.match(csv,/"INR",285000,285000/);assert.ok(csv.endsWith('\r\n'));
 });
 test('bounded activity and persistence with corrupt storage fallback',()=>{
  let s=sample();for(let n=0;n<130;n++)s=M.saveGoal(s,{name:'Demo test '+n,targetCents:5,savedCents:1,due:base});
@@ -65,7 +65,7 @@ test('bounded activity and persistence with corrupt storage fallback',()=>{
 test('app entry renders all ten workflows',async()=>{
  const elements=new Map(),events={};function el(id){if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',addEventListener(){},setAttribute(){},removeAttribute(){}});return elements.get(id)}
  globalThis.document={getElementById:el,querySelectorAll:()=>[],title:''};globalThis.location={hash:'#overview'};globalThis.window={localStorage:{getItem:()=>null,setItem(){}},addEventListener:(n,f)=>events[n]=f};
- try{await import('./app.js');assert.match(el('content').innerHTML,/A clearer money picture/);for(const [view,check] of [['accounts','Demo daily wallet'],['ledger','Sample monthly income'],['cashflow','Six-month sample comparison'],['budgets','Category budgets'],['bills','Simulated obligations'],['goals','Demo rainy-day fund'],['debt','Demo training balance'],['reports','Exact-cent ledger report'],['activity','Local data inventory']]){location.hash='#'+view;events.hashchange();assert.match(el('content').innerHTML,new RegExp(check))}}
+ try{await import('./app.js');assert.match(el('content').innerHTML,/A clearer money picture/);for(const [view,check] of [['accounts','Demo daily wallet'],['ledger','Sample monthly income'],['cashflow','Six-month sample comparison'],['budgets','Category budgets'],['bills','Simulated obligations'],['goals','Demo rainy-day fund'],['debt','Demo training balance'],['reports','Exact-paise ledger report'],['activity','Local data inventory']]){location.hash='#'+view;events.hashchange();assert.match(el('content').innerHTML,new RegExp(check))}}
  finally{delete globalThis.document;delete globalThis.location;delete globalThis.window}
 });
 
@@ -134,3 +134,5 @@ test('workspace form, sign-out, planner transitions, persistence and reset via D
  assert.equal(el('workspace-shell').hidden,true);assert.equal(el('access-home').hidden,false);assert.equal(win.sessionStorage.getItem('pennyscope-public-access-v1'),null);
  const stored=win.localStorage.getItem('pennyscope-reviews-v1');assert.ok(stored);assert.doesNotMatch(stored,/Admin#9999|admin@/i);
 });
+
+test("INR formatting is Indian grouped and exact to paise",()=>{assert.equal(M.money(12345678),"₹1,23,456.78");assert.equal(M.money(-1),"-₹0.01");});

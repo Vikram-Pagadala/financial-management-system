@@ -1,4 +1,4 @@
-/** PennyScope educational mock finances. USD integer cents; no bank connections. */
+/** PennyScope educational mock finances. INR integer paise; no bank connections. */
 export const VERSION=1, KEY='pennyscope.demo.v1';
 export const INCOME=['Sample salary','Sample freelance','Sample gift','Other income'];
 export const EXPENSE=['Housing','Food','Transport','Utilities','Entertainment','Education','Other expense'];
@@ -16,8 +16,8 @@ export function parseCents(v,label='Amount'){
  const s=String(v??'').trim();if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(s))fail(label+' must be a non-negative amount with at most two decimal places.');
  const [whole,fraction='']=s.split('.');return integer(Number(whole)*100+Number(fraction.padEnd(2,'0')),label,0,100000000);
 }
-export function amountInput(cents){return (integer(cents,'Cents',0,100000000)/100).toFixed(2)}
-export const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+export function amountInput(cents){return (integer(cents,'Paise',0,100000000)/100).toFixed(2)}
+export const money=cents=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(cents/100);
 export function validateDate(v){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v??'')))fail('Enter a valid calendar date.');
  try{if(new Date(v+'T00:00:00Z').toISOString().slice(0,10)!==v)fail('Enter a valid calendar date.')}catch{fail('Enter a valid calendar date.')}return v
@@ -122,7 +122,7 @@ export function reportRows(state,month){validateMonth(month);return state.ledger
 export function csvReport(rows){
  const keys=['date','id','account','kind','category','label','cents','signedCents'];
  const cell=v=>{if(typeof v==='number')return String(v);let s=String(v??'');if(/^\s*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- return keys.join(',')+'\r\n'+rows.map(r=>keys.map(k=>cell(r[k])).join(',')).join('\r\n')+'\r\n';
+ return [...keys,'currency','amount_paise','signed_paise'].join(',')+'\r\n'+rows.map(r=>[...keys.map(k=>r[k]),'INR',r.cents,r.signedCents].map(cell).join(',')).join('\r\n')+'\r\n';
 }
 export function load(storage){
  try{const s=JSON.parse(storage.getItem(KEY));if(s?.version!==VERSION||!Number.isSafeInteger(s.sequence)||!['accounts','ledger','budgets','bills','goals','debts','history'].every(k=>Array.isArray(s[k])))return seed();

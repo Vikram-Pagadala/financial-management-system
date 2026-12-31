@@ -16,12 +16,12 @@
 | Recurring bills | Monthly day 1–28, active/paused state, current due/overdue/next due dates, confirmed sample expense record and duplicate-month protection |
 | Sample goals | Sample target, saved snapshot and example target date, editable progress |
 | Debt snapshots | Original and current outstanding synthetic amounts, snapshot date, simple difference/progress (not a repayment model) |
-| Reports & export | Filtered ledger rows with exact signed integer cents; CSV download with escaped text and spreadsheet formula neutralization |
+| Reports & export | Filtered ledger rows with exact signed integer paise; CSV download with escaped text and spreadsheet formula neutralization |
 | Activity & data | Recent 120 local change records, collection counts, JSON export for inspection, confirmed sample reset |
 
 ## Example data and assumptions
 
-- Currency is **illustrative USD only**; decimal input converts to integer cents exactly, no floating-point dollar accumulation. Reports use signed integer cents; income is positive, expense is negative.
+- Currency is **illustrative INR only**; decimal input converts to integer paise exactly, no floating-point rupee accumulation. Reports use signed integer paise; income is positive, expense is negative.
 - Account balances include opening balance plus all stored ledger entries, independent from the month filter. No account reconciliation, real transfers, future cash projection, taxes or fees.
 - Dates use UTC calendar day/month for current reports; seed samples span the demo current and previous month and may be on future days within a sample month. This is sample scenario data, not observed transactions.
 - Monthly bill due dates are limited to days 1–28. Unrecorded current-month dates earlier than today's UTC date show overdue. If already recorded, the next unrecorded future month is shown. There is no automatic carry-forward of previously skipped months. Recording a sample creates a linked sample expense for the selected month and blocks duplicates; reversing it removes that expense. Editing a bill does not rewrite previous entries. No actual bills are paid.
@@ -92,3 +92,6 @@ The workforce area is browser-local and separate from other record models, inclu
 ## Interaction and accessibility
 
 Short press feedback, disclosure transitions and success/error feedback use one motion language in light and dark mode. Successful record changes use a small check reveal; informational and failed actions remain distinct. Reduced-motion preferences disable these effects. Native scrolling and keyboard workflows are preserved. No new library or backend is required.
+
+
+All sample monetary amounts use Indian rupees (INR, ₹) and paise. Existing synthetic numeric values are retained; this is a presentation change, not an exchange-rate conversion. Legacy internal keys ending in `cents` or `Cents` store integer paise and remain compatible. CSV has explicit `currency`, `amount_paise`, `signed_paise` columns.
